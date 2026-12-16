@@ -19,7 +19,16 @@ const blueFab = {
 // Header is always shown; only `children` (the current screen) changes and scrolls.
 // Floating buttons sit over the bottom of the screen and do not scroll:
 // settings (bottom-right, visual only for now) and back (bottom-left, when `onBack` is given).
-export default function AppLayout({ user, showProfile = true, onBack, screenKey, children }) {
+// `fullHeight` screens get the whole content area (no padding, no outer scroll)
+// and manage their own scrolling, e.g. split views.
+export default function AppLayout({
+  user,
+  showProfile = true,
+  fullHeight = false,
+  onBack,
+  screenKey,
+  children,
+}) {
   return (
     <Box
       sx={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}
@@ -28,7 +37,11 @@ export default function AppLayout({ user, showProfile = true, onBack, screenKey,
       <Box
         key={screenKey} // new screen starts scrolled to the top
         component="main"
-        sx={{ flex: 1, minHeight: 0, overflowY: 'auto', p: 2, pb: 12 /* keep content clear of the buttons */ }}
+        sx={
+          fullHeight
+            ? { flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex' }
+            : { flex: 1, minHeight: 0, overflowY: 'auto', p: 2, pb: 12 /* keep content clear of the buttons */ }
+        }
       >
         {children}
       </Box>

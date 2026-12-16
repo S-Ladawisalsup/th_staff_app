@@ -5,6 +5,7 @@ import HomeScreen from './screens/HomeScreen'
 import StaffInfoScreen from './screens/StaffInfoScreen'
 import StaffBenefitScreen from './screens/StaffBenefitScreen'
 import SurveyScreen from './screens/SurveyScreen'
+import SalaryScreen from './screens/SalaryScreen'
 import mockUser from './data/mockUser'
 
 // Screens reachable from the home menu. `showProfile: false` hides the header's
@@ -13,6 +14,7 @@ const SCREENS = {
   'staff-info': { component: StaffInfoScreen, showProfile: false },
   'staff-benefit': { component: StaffBenefitScreen, showProfile: true },
   survey: { component: SurveyScreen, showProfile: true },
+  salary: { component: SalaryScreen, showProfile: true, fullHeight: true },
 }
 
 export default function App() {
@@ -27,6 +29,7 @@ export default function App() {
         user={mockUser}
         screenKey={screen}
         showProfile={current ? current.showProfile : true}
+        fullHeight={current?.fullHeight ?? false}
         onBack={current ? goHome : undefined}
       >
         {current ? (
