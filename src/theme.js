@@ -8,7 +8,7 @@ const theme = createTheme({
     mode: 'light',
     primary: { main: '#1565c0' },
     // Dark blue used by the header profile bar
-    header: { main: '#0d3b8c', dark: '#082a66' },
+    header: { main: '#3b82d6', dark: '#2563b8' },
     background: { default: '#f4f6f9', paper: '#ffffff' },
   },
   shape: { borderRadius: 12 },

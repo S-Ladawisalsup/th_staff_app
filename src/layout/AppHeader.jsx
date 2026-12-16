@@ -1,6 +1,8 @@
 import Avatar from '@mui/material/Avatar'
 import Box from '@mui/material/Box'
+import Badge from '@mui/material/Badge'
 import Typography from '@mui/material/Typography'
+import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded'
 import hospital from '../data/hospital'
 
 function initials(name) {
@@ -12,10 +14,38 @@ function initials(name) {
     .join('')
 }
 
-function HospitalLogo() {
+function MailIcon({ unread = 0 }) {
+  // Visual only for now: not clickable yet.
+  return (
+    <Box
+      aria-label={`จดหมาย ${unread} ฉบับที่ยังไม่อ่าน`}
+      sx={{
+        position: 'absolute',
+        right: 12,
+        top: '50%',
+        transform: 'translateY(-50%)',
+        width: 40,
+        height: 40,
+        borderRadius: '50%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: 'primary.main',
+        bgcolor: 'rgba(21, 101, 192, 0.08)',
+      }}
+    >
+      <Badge badgeContent={unread} color="error" max={99}>
+        <MailOutlineRoundedIcon />
+      </Badge>
+    </Box>
+  )
+}
+
+function HospitalLogo({ unreadMail }) {
   return (
     <Box
       sx={{
+        position: 'relative',
         py: 1,
         display: 'flex',
         alignItems: 'center',
@@ -26,7 +56,7 @@ function HospitalLogo() {
     >
       <Box component="img" src={hospital.logoUrl} alt="" sx={{ height: 48, width: 48 }} />
       <Box sx={{ lineHeight: 1 }}>
-        <Typography sx={{ fontSize: 20, fontWeight: 600, color: 'header.main', lineHeight: 1.15 }}>
+        <Typography sx={{ fontSize: 20, fontWeight: 600, color: 'primary.dark', lineHeight: 1.15 }}>
           {hospital.nameTh}
         </Typography>
         <Typography
@@ -35,6 +65,7 @@ function HospitalLogo() {
           {hospital.nameEn}
         </Typography>
       </Box>
+      <MailIcon unread={unreadMail} />
     </Box>
   )
 }
@@ -86,7 +117,7 @@ function ProfileBar({ user }) {
 export default function AppHeader({ user }) {
   return (
     <Box component="header" sx={{ flexShrink: 0, boxShadow: 2, zIndex: 1 }}>
-      <HospitalLogo />
+      <HospitalLogo unreadMail={user.unreadMail} />
       <ProfileBar user={user} />
     </Box>
   )

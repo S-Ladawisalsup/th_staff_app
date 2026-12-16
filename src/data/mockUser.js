@@ -4,6 +4,7 @@ const mockUser = {
   name: 'สมชาย ใจดี',
   position: 'พยาบาลวิชาชีพชำนาญการ',
   department: 'แผนกผู้ป่วยใน',
+  unreadMail: 3,
   avatarUrl: `${import.meta.env.BASE_URL}avatar.svg`, // empty = show initials
 }
 
