@@ -13,11 +13,12 @@ const mockUser = {
     name: 'วิภาวรรณ รักษ์ดี',
     position: 'หัวหน้าพยาบาลแผนกผู้ป่วยใน',
   },
-  father: 'สมศักดิ์ ใจดี',
-  mother: 'สมศรี ใจดี',
+  father: { name: 'สมศักดิ์ ใจดี', nationalId: '3-1012-00456-78-1', phone: '089-111-2233' },
+  mother: { name: 'สมศรี ใจดี', nationalId: '3-1012-00457-89-2', phone: '086-444-5566' },
+  // Young children usually have no phone of their own: leave phone empty to show "-".
   children: [
-    { name: 'ด.ญ. ใจใส ใจดี', birthDate: '2018-09-21' },
-    { name: 'ด.ช. ใจเย็น ใจดี', birthDate: '2021-04-02' },
+    { name: 'ด.ญ. ใจใส ใจดี', birthDate: '2018-09-21', nationalId: '1-1037-01845-21-3', phone: '' },
+    { name: 'ด.ช. ใจเย็น ใจดี', birthDate: '2021-04-02', nationalId: '1-1037-02210-34-7', phone: '' },
   ],
   unreadMail: 3,
   avatarUrl: `${import.meta.env.BASE_URL}avatar.svg`, // empty = show initials

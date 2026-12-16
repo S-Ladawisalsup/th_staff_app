@@ -31,3 +31,12 @@ export function formatElapsed(iso) {
   if (months || !years) parts.push(`${months} เดือน`)
   return parts.join(' ')
 }
+
+// "8 ธ.ค. 69"
+export function formatThaiShortDate(iso) {
+  return parse(iso).toLocaleDateString('th-TH', {
+    day: 'numeric',
+    month: 'short',
+    year: '2-digit',
+  })
+}

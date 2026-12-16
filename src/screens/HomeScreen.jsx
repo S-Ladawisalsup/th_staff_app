@@ -2,7 +2,7 @@ import MenuGrid from '../components/MenuGrid'
 import menus from '../data/menus'
 
 // Menus that already have a screen.
-const ENABLED_MENUS = ['staff-info']
+const ENABLED_MENUS = ['staff-info', 'staff-benefit']
 
 export default function HomeScreen({ onNavigate }) {
   return <MenuGrid items={menus} enabledIds={ENABLED_MENUS} onSelect={onNavigate} />

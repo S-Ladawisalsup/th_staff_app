@@ -79,16 +79,22 @@ function Row({ label, value, sub, last = false }) {
           <Typography variant="body2" sx={{ fontWeight: 500, wordBreak: 'break-word' }}>
             {value}
           </Typography>
-          {sub && (
-            <Typography variant="caption" color="text.secondary">
-              {sub}
+          {/* `sub` may be one line or an array of lines */}
+          {[].concat(sub ?? []).map((line) => (
+            <Typography key={line} variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+              {line}
             </Typography>
-          )}
+          ))}
         </Box>
       </Box>
       {!last && <Divider />}
     </>
   )
+}
+
+// National ID and phone lines for a family member ("-" when missing).
+function familyDetails(person) {
+  return [`เลขบัตร ปชช. ${person.nationalId || '-'}`, `โทร ${person.phone || '-'}`]
 }
 
 export default function StaffInfoScreen({ user }) {
@@ -115,15 +121,20 @@ export default function StaffInfoScreen({ user }) {
       </Section>
 
       <Section title="ข้อมูลครอบครัว" icon={FamilyRestroomRoundedIcon}>
-        <Row label="บิดา" value={user.father} />
-        <Row label="มารดา" value={user.mother} last={children.length === 0} />
+        <Row label="บิดา" value={user.father.name} sub={familyDetails(user.father)} />
+        <Row
+          label="มารดา"
+          value={user.mother.name}
+          sub={familyDetails(user.mother)}
+          last={children.length === 0}
+        />
         {children.length === 0 && <Row label="บุตร" value="-" last />}
         {children.map((child, i) => (
           <Row
             key={child.name}
             label={i === 0 ? `บุตร (${children.length} คน)` : ''}
             value={child.name}
-            sub={`เกิด ${formatThaiDate(child.birthDate)}`}
+            sub={[`เกิด ${formatThaiDate(child.birthDate)}`, ...familyDetails(child)]}
             last={i === children.length - 1}
           />
         ))}
