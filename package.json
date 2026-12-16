@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "sh scripts/deploy.sh"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
