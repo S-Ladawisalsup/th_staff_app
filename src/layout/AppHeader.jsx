@@ -114,11 +114,12 @@ function ProfileBar({ user }) {
 }
 
 // Fixed header: stays on screen while the content area below changes / scrolls.
-export default function AppHeader({ user }) {
+// `showProfile` hides the profile bar on screens that already show the profile.
+export default function AppHeader({ user, showProfile = true }) {
   return (
     <Box component="header" sx={{ flexShrink: 0, boxShadow: 2, zIndex: 1 }}>
       <HospitalLogo unreadMail={user.unreadMail} />
-      <ProfileBar user={user} />
+      {showProfile && <ProfileBar user={user} />}
     </Box>
   )
 }

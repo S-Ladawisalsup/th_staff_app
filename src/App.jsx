@@ -1,14 +1,35 @@
+import { useState } from 'react'
 import PhoneFrame from './components/PhoneFrame'
 import AppLayout from './layout/AppLayout'
 import HomeScreen from './screens/HomeScreen'
+import StaffInfoScreen from './screens/StaffInfoScreen'
 import mockUser from './data/mockUser'
 
+// Screens reachable from the home menu. `showProfile: false` hides the header's
+// profile bar on screens that already show the profile.
+const SCREENS = {
+  'staff-info': { component: StaffInfoScreen, showProfile: false },
+}
+
 export default function App() {
+  const [screen, setScreen] = useState('home')
+  const goHome = () => setScreen('home')
+  const current = SCREENS[screen]
+
   return (
     <PhoneFrame>
       {/* The header stays; the screen inside AppLayout changes per menu. */}
-      <AppLayout user={mockUser}>
-        <HomeScreen />
+      <AppLayout
+        user={mockUser}
+        screenKey={screen}
+        showProfile={current ? current.showProfile : true}
+        onBack={current ? goHome : undefined}
+      >
+        {current ? (
+          <current.component user={mockUser} />
+        ) : (
+          <HomeScreen onNavigate={setScreen} />
+        )}
       </AppLayout>
     </PhoneFrame>
   )
