@@ -7,6 +7,7 @@ import StaffBenefitScreen from './screens/StaffBenefitScreen'
 import SurveyScreen from './screens/SurveyScreen'
 import SalaryScreen from './screens/SalaryScreen'
 import RequestFormScreen from './screens/RequestFormScreen'
+import OnlineShopScreen from './screens/OnlineShopScreen'
 import mockUser from './data/mockUser'
 
 // Screens reachable from the home menu. `showProfile: false` hides the header's
@@ -17,6 +18,7 @@ const SCREENS = {
   survey: { component: SurveyScreen, showProfile: true },
   salary: { component: SalaryScreen, showProfile: true, fullHeight: true },
   'request-form': { component: RequestFormScreen, showProfile: true },
+  'online-shop': { component: OnlineShopScreen, showProfile: true },
 }
 
 export default function App() {
