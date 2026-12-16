@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Staff avatar (illustration)">
+  <rect width="128" height="128" fill="#bbdefb"/>
+  <circle cx="104" cy="22" r="30" fill="#e3f2fd"/>
+  <!-- body / scrubs -->
+  <path d="M18 128 C20 100 38 88 64 88 C90 88 108 100 110 128 Z" fill="#26a69a"/>
+  <path d="M50 89 L64 108 L78 89 C73 88 69 88 64 88 C59 88 55 88 50 89 Z" fill="#e0f2f1"/>
+  <!-- stethoscope -->
+  <path d="M46 92 C44 108 54 116 64 116 C74 116 84 108 82 92" stroke="#37474f" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="64" cy="117" r="4.5" fill="#90a4ae" stroke="#37474f" stroke-width="2"/>
+  <!-- neck -->
+  <rect x="55" y="72" width="18" height="18" rx="6" fill="#e8b48e"/>
+  <!-- hair back -->
+  <path d="M36 52 C36 28 50 18 64 18 C80 18 92 28 92 52 C92 62 90 70 88 74 L40 74 C38 70 36 62 36 52 Z" fill="#3e2723"/>
+  <!-- face -->
+  <ellipse cx="64" cy="54" rx="22" ry="25" fill="#f2c29b"/>
+  <!-- ears -->
+  <ellipse cx="42" cy="56" rx="4" ry="6" fill="#e8b48e"/>
+  <ellipse cx="86" cy="56" rx="4" ry="6" fill="#e8b48e"/>
+  <!-- hair front -->
+  <path d="M41 46 C43 30 54 25 64 25 C76 25 86 31 87 46 C78 44 70 38 66 32 C61 40 51 45 41 46 Z" fill="#4e342e"/>
+  <!-- eyes / brows -->
+  <path d="M51 49 q5 -3 10 0" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M67 49 q5 -3 10 0" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="56" cy="56" rx="2.6" ry="3" fill="#3e2723"/>
+  <ellipse cx="72" cy="56" rx="2.6" ry="3" fill="#3e2723"/>
+  <!-- cheeks / smile -->
+  <circle cx="50" cy="64" r="3.5" fill="#ef9a9a" opacity="0.6"/>
+  <circle cx="78" cy="64" r="3.5" fill="#ef9a9a" opacity="0.6"/>
+  <path d="M57 67 q7 6 14 0" stroke="#8d4a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg>
