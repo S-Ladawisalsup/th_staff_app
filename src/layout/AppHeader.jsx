@@ -1,8 +1,7 @@
 import Avatar from '@mui/material/Avatar'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
-
-const LOGO_URL = `${import.meta.env.BASE_URL}logo.svg`
+import hospital from '../data/hospital'
 
 function initials(name) {
   return name
@@ -19,12 +18,23 @@ function HospitalLogo() {
       sx={{
         py: 1,
         display: 'flex',
-        flexDirection: 'column',
         alignItems: 'center',
+        justifyContent: 'center',
+        gap: 1.25,
         bgcolor: 'background.paper',
       }}
     >
-      <Box component="img" src={LOGO_URL} alt="โลโก้โรงพยาบาล" sx={{ height: 56, width: 'auto' }} />
+      <Box component="img" src={hospital.logoUrl} alt="" sx={{ height: 48, width: 48 }} />
+      <Box sx={{ lineHeight: 1 }}>
+        <Typography sx={{ fontSize: 20, fontWeight: 600, color: 'header.main', lineHeight: 1.15 }}>
+          {hospital.nameTh}
+        </Typography>
+        <Typography
+          sx={{ fontSize: 10.5, fontWeight: 500, letterSpacing: 2.2, color: 'primary.main', lineHeight: 1.2 }}
+        >
+          {hospital.nameEn}
+        </Typography>
+      </Box>
     </Box>
   )
 }
